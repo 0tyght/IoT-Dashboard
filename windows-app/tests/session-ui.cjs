@@ -48,7 +48,7 @@ const { normalizeConfig } = require('../electron/sensor-codec.cjs');
     // A newly shown native window can inherit an OS cursor already over a chart.
     await page.mouse.move(0, 0);
     assert.equal((await page.locator('#sample-count').textContent()).trim(), '2', 'startup restores only the newest compatible run');
-    assert.equal((await page.locator('#detail-plots .plot-axis-value strong').first().textContent()).trim(), '42.0');
+    assert.equal((await page.locator('#detail-plots .plot-axis-value strong').first().textContent()).trim(), '42.00');
     assert.equal(await page.locator('#detail-plots .measurement-plot:visible').count(), 1, 'a saved custom scalar stays a single graph');
     assert(await page.locator('#disconnect').isHidden(), 'restored data does not automatically read the serial port');
 
@@ -94,7 +94,7 @@ const { normalizeConfig } = require('../electron/sensor-codec.cjs');
     assert(identityCells[1].text.includes(firstRun.slice(0, 8)) && identityCells[1].title.includes(firstRun), 'table uses a short run label with its full identity available');
     assert(identityCells[2].text.includes(resumedRecording.slice(0, 8)) && identityCells[2].title.includes(resumedRecording), 'resumed recording segments remain distinguishable within a run');
     assert.equal(identityCells[3].text, profile.motorId);
-    assert.equal((await page.locator('#history-plots .plot-axis-value strong').first().textContent()).trim(), '13.0', 'run filter updates the graph values');
+    assert.equal((await page.locator('#history-plots .plot-axis-value strong').first().textContent()).trim(), '13.00', 'run filter updates the graph values');
     await page.locator('#analysis-history-open-folder').click();
     await page.waitForFunction(() => !document.querySelector('#open-run-folder').disabled);
     const opened = await app.evaluate(() => globalThis.sessionUIOpenedFolder);
@@ -120,7 +120,7 @@ const { normalizeConfig } = require('../electron/sensor-codec.cjs');
     await waitForRange(profile.motorId, 1);
     assert(await page.locator('#open-run-folder').isDisabled(), 'legacy archive has no per-run directory');
     assert.equal(await page.locator('#history-body tr').count(), 1);
-    assert.equal((await page.locator('#history-plots .plot-axis-value strong').first().textContent()).trim(), '99.0');
+    assert.equal((await page.locator('#history-plots .plot-axis-value strong').first().textContent()).trim(), '99.00');
     assert.equal(await runSelect.locator('option').count(), 4);
 
     await runSelect.selectOption(firstRun);

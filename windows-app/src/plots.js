@@ -1,7 +1,7 @@
 'use strict';
 function plotNumber(value) {
   if (!Number.isFinite(value)) return '—';
-  return value !== 0 && (Math.abs(value) < .1 || Math.abs(value) >= 10000) ? value.toExponential(2) : digits(value, Math.abs(value) < 10 ? 2 : 1);
+  return Measurements.formatValue(value);
 }
 function drawSensorPlot(refs, frames, kind = 'velocity', customUnit = '') {
   const { svg, tooltip } = refs;

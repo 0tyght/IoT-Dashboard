@@ -53,13 +53,13 @@ function renderSelectedPower() {
     name.title = `Address RTU ${address + (entry.offsetAdjust || 0)}`;
     const valid = Number.isFinite(value);
     const unavailable = entry.quality === 'unconfirmed' ? 'รอยืนยันลำดับ Float' : words ? 'ค่าที่อ่านใช้ไม่ได้' : 'ยังไม่มีข้อมูล Register';
-    const out = node('strong', valid ? `${Number(value.toPrecision(6))} ${unit}` : key === 'currentG' ? unavailable : '—');
+    const out = node('strong', valid ? `${Measurements.formatValue(value)} ${unit}` : key === 'currentG' ? unavailable : '—');
     if (!valid) out.title = unavailable;
     row.append(name, out);
     if (words) row.append(node('small', `Raw ${words.map(word => '0x' + word.toString(16).toUpperCase().padStart(4, '0')).join(' ')}`));
     list.append(row);
   }
-  for(const point of entry.points||[]){const row=document.createElement('div'),name=document.createElement('span'),out=document.createElement('strong'),detail=document.createElement('small');name.textContent=point.name;out.textContent=point.status==='disabled'?'พักอ่าน':point.status==='ok'?`${point.value} ${point.unit}`:'อ่านไม่สำเร็จ';detail.textContent=point.status==='ok'?`Raw ${point.raw.join(' / ')} · × ${point.scale} + ${point.offset}`:(point.message||'');row.append(name,out,detail);list.append(row);}
+  for(const point of entry.points||[]){const row=document.createElement('div'),name=document.createElement('span'),out=document.createElement('strong'),detail=document.createElement('small');name.textContent=point.name;out.textContent=point.status==='disabled'?'พักอ่าน':point.status==='ok'?`${Measurements.formatValue(point.value)} ${point.unit}`:'อ่านไม่สำเร็จ';detail.textContent=point.status==='ok'?`Raw ${point.raw.join(' / ')} · × ${point.scale} + ${point.offset}`:(point.message||'');row.append(name,out,detail);list.append(row);}
   box.append(list);powerLive.append(box);
 }
 function clearPowerReadings() { powerStates.clear(); renderSelectedPower(); }
@@ -73,7 +73,7 @@ function renderPowerRegisters(meter) {
     const addresses=Array.from({length:count},(_,i)=>address+i);
     row.append(node('td',addresses.map(hex).join(' / '),'mono'),node('td',addresses.map(item=>base+item).join(' / '),'mono'),
       node('td',label),node('td',raw?.join(' / ')||'—','mono'),node('td',raw?.map(hex).join(' / ')||'—','mono'),
-      node('td',Number.isFinite(value)?String(value):'—','numeric'),node('td',unit||'—'));
+      node('td',Measurements.formatValue(value),'numeric'),node('td',unit||'—'));
     body.append(row);
   };
   for(const {key,label,address,unit} of PowerRegisters.preset(meter.model).fields) {

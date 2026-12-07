@@ -6,6 +6,12 @@ const Measurements = (() => {
     acceleration: { label: 'Acceleration', unit: 'm/s²' }
   };
   const keys = [...Object.keys(groups).flatMap(kind => ['X', 'Y', 'Z'].map(axis => `${kind}${axis}`)), 'frequencyX', 'frequencyY', 'frequencyZ'];
+  // Formatting only: never round values used for acquisition, calculations or export.
+  function formatValue(value) {
+    if (!Number.isFinite(value)) return '—';
+    if (value !== 0 && Math.abs(value) < 0.005) return value.toExponential(2);
+    return value.toFixed(2);
+  }
   function windowFrames(frames, spec, count = 1000, width = 600) {
     if (!frames.length) return [];
     if (spec === 'session') return frames;
@@ -36,6 +42,6 @@ const Measurements = (() => {
     while (low < high) { const mid = Math.floor((low + high) / 2); if (Date.parse(frames[mid].timestamp) < stamp) low = mid + 1; else high = mid; }
     return low > 0 && Math.abs(Date.parse(frames[low - 1].timestamp) - stamp) < Math.abs(Date.parse(frames[low]?.timestamp) - stamp) ? low - 1 : low;
   }
-  return { groups, keys, windowFrames, thinFrames, nearest };
+  return { groups, keys, formatValue, windowFrames, thinFrames, nearest };
 })();
 if (typeof module !== 'undefined') module.exports = Measurements;

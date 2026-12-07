@@ -12,7 +12,7 @@ let currentTab = 'monitor';
 let detailPlot;
 const historyMotorIds = new Set();
 const cache = new Map();
-const digits = (value, precision = 1) => Number.isFinite(value) ? value.toFixed(precision) : '—';
+const digits = value => Measurements.formatValue(value);
 const currentProfile = () => profiles.find(profile => profile.motorId === selected);
 const portLabel = path => String(path).toUpperCase().startsWith('UNBOUND:') ? 'ยังไม่เชื่อมบัส' : path;
 const stateFor = id => { if (!cache.has(id)) cache.set(id, { frames: [], errors: 0, samples: 0, status: 'offline', message: '' }); return cache.get(id); };

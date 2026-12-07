@@ -1,6 +1,6 @@
 'use strict';
 let recordLibrarySelection=null, recordLibraryDevice='', recordLibraryRuns=[], recordLibraryRows=[], recordLibraryMetrics=[], recordLibraryView='table', recordLibraryGeneration=0,recordCatalogGeneration=0;
-const formatRecordedValue=value=>Number.isFinite(value)?new Intl.NumberFormat('en-US',{useGrouping:false,maximumSignificantDigits:8}).format(value):'—';
+const formatRecordedValue=value=>Measurements.formatValue(value);
 const recordSvgNode=(tag,attrs={})=>{const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [key,value]of Object.entries(attrs))el.setAttribute(key,String(value));return el;};
 function setupRecordLibrary(){
   const host=$('history-view'),legacy=node('div');legacy.id='legacy-history';legacy.hidden=true;legacy.append(...host.childNodes);host.append(legacy);
